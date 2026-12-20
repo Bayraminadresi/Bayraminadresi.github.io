@@ -57,16 +57,16 @@
   .pill { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--muted); }
   .pill b { color: var(--amber); font-weight: 600; }
   h2 { font-size: 24px; margin: 48px 0 18px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 18px; }
   .card {
     background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
-    display: grid; grid-template-columns: 1fr 120px; gap: 14px; padding: 18px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 130px; gap: 18px; padding: 20px; overflow: hidden;
   }
   .card .head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
   .card .head img { width: 44px; height: 44px; border-radius: 11px; }
   .card h3 { margin: 0; font-size: 18px; }
   .card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
-  .shot { width: 120px; border-radius: 12px; border: 1px solid var(--line); align-self: start; }
+  .shot { width: 130px; border-radius: 12px; border: 1px solid var(--line); align-self: start; }
   .links { display: flex; gap: 8px; flex-wrap: wrap; }
   .btn {
     display: inline-block; border-radius: 10px; padding: 7px 14px; font-size: 14px; font-weight: 600;
