@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiet Studio · Bayram Külter</title>
+<meta name="description" content="Privacy-first Android apps by Bayram Külter: offline, no ads, no tracking. Gizliliğe önem veren Android uygulamaları: çevrimdışı, reklamsız, takipsiz.">
+<meta property="og:title" content="Quiet Studio">
+<meta property="og:description" content="Apps that stay quiet: offline, no ads, no tracking.">
+<meta property="og:image" content="https://bayraminadresi.github.io/assets/quiet-studio.png">
+<meta property="og:url" content="https://bayraminadresi.github.io/">
+<link rel="icon" href="assets/quiet-studio.png">
+<script>
+  // Pick the language before first paint: saved choice > ?lang= > browser language.
+  (function () {
+    var q = new URLSearchParams(location.search).get("lang");
+    var saved = null;
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
+    var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    var auto = String(prefs[0] || "en").toLowerCase().indexOf("tr") === 0 ? "tr" : "en";
+    var lang = (q === "tr" || q === "en") ? q : (saved === "tr" || saved === "en") ? saved : auto;
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.lang = lang;
+  })();
+</script>
+<style>
+  :root {
+    --bg: #0f1a30; --panel: #14213d; --panel2: #18294a; --line: #243a63;
+    --text: #e8edf5; --muted: #a3b0c6; --mint: #7fd1ae; --amber: #f2a65a;
+  }
+  * { box-sizing: border-box; }
+  html[data-lang="en"] [data-l="tr"], html[data-lang="tr"] [data-l="en"] { display: none !important; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--mint); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  .switch { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .switch button {
+    background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px;
+    padding: 6px 14px; cursor: pointer;
+  }
+  html[data-lang="en"] .switch [data-set="en"], html[data-lang="tr"] .switch [data-set="tr"] {
+    background: var(--mint); color: #0f1a30; font-weight: 600;
+  }
+  .hero { text-align: center; padding: 56px 0 40px; }
+  .hero img { width: 112px; height: 112px; border-radius: 26px; }
+  .hero h1 { font-size: clamp(32px, 6vw, 48px); margin: 18px 0 6px; letter-spacing: -0.5px; }
+  .tagline { font-size: clamp(18px, 3vw, 22px); color: var(--mint); margin: 0 0 14px; font-weight: 600; }
+  .hero p.intro { color: var(--muted); max-width: 620px; margin: 0 auto; }
+  .pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .pill { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 12px; font-size: 14px; color: var(--muted); }
+  .pill b { color: var(--amber); font-weight: 600; }
+  h2 { font-size: 24px; margin: 48px 0 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+    display: grid; grid-template-columns: 1fr 120px; gap: 14px; padding: 18px; overflow: hidden;
+  }
+  .card .head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .card .head img { width: 44px; height: 44px; border-radius: 11px; }
+  .card h3 { margin: 0; font-size: 18px; }
+  .card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .shot { width: 120px; border-radius: 12px; border: 1px solid var(--line); align-self: start; }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; border-radius: 10px; padding: 7px 14px; font-size: 14px; font-weight: 600;
+    border: 1px solid var(--line); color: var(--text); background: var(--panel2);
+  }
+  .btn.main { background: var(--mint); border-color: var(--mint); color: #0f1a30; }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .others { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .others li { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+  .others span { color: var(--muted); }
+  footer { color: var(--muted); font-size: 14px; text-align: center; padding: 48px 0 40px; }
+  footer p { margin: 6px 0; }
+  @media (max-width: 380px) { .card { grid-template-columns: 1fr; } .shot { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="assets/quiet-studio.png" alt="">Quiet Studio</a>
+    <div class="switch" role="group" aria-label="Language / Dil">
+      <button type="button" data-set="tr">TR</button>
+      <button type="button" data-set="en">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img src="assets/quiet-studio.png" alt="Quiet Studio logo">
+    <h1>Quiet Studio</h1>
+    <p class="tagline">
+      <span data-l="en">Apps that stay quiet: offline, no ads, no tracking.</span>
+      <span data-l="tr">Sessiz kalan uygulamalar: çevrimdışı, reklamsız, takipsiz.</span>
+    </p>
+    <p class="intro">
+      <span data-l="en">Hi, I'm Bayram, a computer engineering student building privacy-first Android apps with Flutter. Most of them don't even ask for internet permission.</span>
+      <span data-l="tr">Merhaba, ben Bayram. Bilgisayar mühendisliği öğrencisiyim ve Flutter ile gizliliğe önem veren Android uygulamaları geliştiriyorum. Çoğu internet izni bile istemiyor.</span>
+    </p>
+    <div class="pills">
+      <span class="pill"><b>7</b> <span data-l="en">Android apps</span><span data-l="tr">Android uygulaması</span></span>
+      <span class="pill"><span data-l="en">Open source · MIT</span><span data-l="tr">Açık kaynak · MIT</span></span>
+      <span class="pill"><span data-l="en">English &amp; Turkish</span><span data-l="tr">Türkçe ve İngilizce</span></span>
+    </div>
+  </section>
+
+  <h2><span data-l="en">Android apps</span><span data-l="tr">Android uygulamaları</span></h2>
+  <div class="grid">
+
+    <article class="card">
+      <div>
+        <div class="head"><img src="assets/apps/quiet-keys-icon.png" alt=""><h3>Quiet Keys</h3></div>
+        <p>
+          <span data-l="en">Turkish keyboard with F, Turkish Q and QWERTY layouts, a trackpad space bar and offline voice typing.</span>
+          <span data-l="tr">F, Türkçe Q ve QWERTY düzenli Türkçe klavye; boşluk tuşu dokunmatik yüzey, internetsiz sesle yazma.</span>
+        </p>
+        <div class="links">
+          <a class="btn main" href="https://github.com/Bayraminadresi/quiet-keys/releases/latest"><span data-l="en">Download APK</span><span data-l="tr">APK indir</span></a>
+          <a class="btn" href="https://github.com/Bayraminadresi/quiet-keys"><span data-l="en">Source</span><span data-l="tr">Kaynak kod</span></a>
+        </div>
+      </div>
+      <img class="shot" src="assets/apps/quiet-keys.webp" alt="Quiet Keys screenshot" loading="lazy">
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="head"><img src="assets/apps/offgrid-share-icon.png" alt=""><h3>Off-Grid Share</h3></div>
+        <p>
+          <span data-l="en">Phone-to-phone file transfer. No internet, no server, end-to-end encrypted.</span>
+          <span data-l="tr">Telefondan telefona dosya gönderme. İnternet ve sunucu yok, uçtan uca şifreli.</span>
+        </p>
+        <div class="links">
+          <a class="btn main" href="https://github.com/Bayraminadresi/offgrid-share/releases/latest"><span data-l="en">Download APK</span><span data-l="tr">APK indir</span></a>
+          <a class="btn" href="https://github.com/Bayraminadresi/offgrid-share"><span data-l="en">Source</span><span data-l="tr">Kaynak kod</span></a>
+        </div>
+      </div>
+      <img class="shot" src="assets/apps/offgrid-share.webp" alt="Off-Grid Share screenshot" loading="lazy">
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="head"><img src="assets/apps/grab-icon.png" alt=""><h3>Grab</h3></div>
+        <p>
+          <span data-l="en">Ad-free download manager: multi-connection downloads, pause/resume, video (HLS) capture from web pages.</span>
+          <span data-l="tr">Reklamsız indirme yöneticisi; çok bağlantılı indirme, duraklat/sürdür, web sayfalarından video kaydetme.</span>
+        </p>
+        <div class="links">
+          <a class="btn main" href="https://github.com/Bayraminadresi/grab/releases/latest"><span data-l="en">Download APK</span><span data-l="tr">APK indir</span></a>
+          <a class="btn" href="https://github.com/Bayraminadresi/grab"><span data-l="en">Source</span><span data-l="tr">Kaynak kod</span></a>
+        </div>
+      </div>
+      <img class="shot" src="assets/apps/grab.webp" alt="Grab screenshot" loading="lazy">
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="head"><img src="assets/apps/photo-scrub-icon.png" alt=""><h3>Photo Scrub</h3></div>
+        <p>
+          <span data-l="en">Strip location and hidden metadata from photos, and blur faces before sharing.</span>
+          <span data-l="tr">Fotoğraflardaki konum ve gizli bilgileri siler, paylaşmadan önce yüzleri bulanıklaştırır.</span>
+        </p>
+        <div class="links">
+          <a class="btn main" href="https://github.com/Bayraminadresi/photo-scrub/releases/latest"><span data-l="en">Download APK</span><span data-l="tr">APK indir</span></a>
+          <a class="btn" href="https://github.com/Bayraminadresi/photo-scrub"><span data-l="en">Source</span><span data-l="tr">Kaynak kod</span></a>
+        </div>
+      </div>
+      <img class="shot" src="assets/apps/photo-scrub.webp" alt="Photo Scrub screenshot" loading="lazy">
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="head"><img src="assets/apps/quiet-pdf-icon.png" alt=""><h3>Quiet PDF</h3></div>
+        <p>
+          <span data-l="en">Offline PDF reader with a reflowing reading mode, highlights and notes.</span>
+          <span data-l="tr">Metni ekrana göre yeniden dizen okuma modlu, vurgu ve notlu çevrimdışı PDF okuyucu.</span>
+        </p>
+        <div class="links">
+          <a class="btn main" href="https://github.com/Bayraminadresi/quiet-pdf/releases/latest"><span data-l="en">Download APK</span><span data-l="tr">APK indir</span></a>
+          <a class="btn" href="https://github.com/Bayraminadresi/quiet-pdf"><span data-l="en">Source</span><span data-l="tr">Kaynak kod</span></a>
+        </div>
+      </div>
+      <img class="shot" src="assets/apps/quiet-pdf.webp" alt="Quiet PDF screenshot" loading="lazy">
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="head"><img src="assets/apps/qr-forge-icon.png" alt=""><h3>QR Forge</h3></div>
+        <p>
+          <span data-l="en">QR generator and scanner: custom patterns, colors, logo, Wi-Fi QR, SVG export.</span>
+          <span data-l="tr">QR kod oluşturucu ve okuyucu; desen, renk, logo, Wi-Fi QR, SVG çıktı.</span>
+        </p>
+        <div class="links">
+          <a class="btn main" href="https://github.com/Bayraminadresi/qr-forge/releases/latest"><span data-l="en">Download APK</span><span data-l="tr">APK indir</span></a>
+          <a class="btn" href="https://github.com/Bayraminadresi/qr-forge"><span data-l="en">Source</span><span data-l="tr">Kaynak kod</span></a>
+        </div>
+      </div>
+      <img class="shot" src="assets/apps/qr-forge.webp" alt="QR Forge screenshot" loading="lazy">
+    </article>
+
+    <article class="card">
+      <div>
+        <div class="head"><img src="assets/apps/app-mixer-icon.png" alt=""><h3>App Mixer</h3></div>
+        <p>
+          <span data-l="en">A separate volume for every app on Android. No root needed.</span>
+          <span data-l="tr">Android'de her uygulamaya ayrı ses seviyesi. Root gerekmez.</span>
+        </p>
+        <div class="links">
+          <a class="btn main" href="https://github.com/Bayraminadresi/app-mixer/releases/latest"><span data-l="en">Download APK</span><span data-l="tr">APK indir</span></a>
+          <a class="btn" href="https://github.com/Bayraminadresi/app-mixer"><span data-l="en">Source</span><span data-l="tr">Kaynak kod</span></a>
+        </div>
+      </div>
+      <img class="shot" src="assets/apps/app-mixer.webp" alt="App Mixer screenshot" loading="lazy">
+    </article>
+
+  </div>
+
+  <h2><span data-l="en">Other projects</span><span data-l="tr">Diğer projeler</span></h2>
+  <ul class="others">
+    <li>
+      <a href="https://github.com/Bayraminadresi/fuzzy-logic-project"><b><span data-l="en">Fuzzy rule-based model interpretability</span><span data-l="tr">Bulanık mantık modellerinin yorumlanabilirliği</span></b></a>
+      <span> · <span data-l="en">Mamdani models on the Wine dataset, post-hoc rule importance (Python)</span><span data-l="tr">Wine veri setinde Mamdani modelleri, sonradan kural önemi (Python)</span></span>
+    </li>
+    <li>
+      <a href="https://github.com/Bayraminadresi/3D-Labirent-Oyunu"><b><span data-l="en">3D Maze Game</span><span data-l="tr">3D Labirent Oyunu</span></b></a>
+      <span> · <span data-l="en">first-person maze with 3 difficulty levels and 10 themes (Python)</span><span data-l="tr">3 zorluk seviyesi ve 10 temalı birinci şahıs labirent (Python)</span></span>
+    </li>
+    <li>
+      <a href="https://github.com/Bayraminadresi/akilli-ev-simulatoru"><b><span data-l="en">Smart Home Simulator</span><span data-l="tr">Akıllı Ev Simülatörü</span></b></a>
+      <span> · <span data-l="en">OOP and SOLID in practice (C#)</span><span data-l="tr">Uygulamalı OOP ve SOLID (C#)</span></span>
+    </li>
+  </ul>
+
+  <footer>
+    <p>
+      <span data-l="en">If one of these apps is useful to you, a ⭐ on its repo helps others find it. Bug reports and ideas are welcome in Issues.</span>
+      <span data-l="tr">Bir uygulama işinize yaradıysa reposuna ⭐ bırakmanız başkalarının da bulmasını kolaylaştırır. Hata bildirimi ve fikirler için Issues açabilirsiniz.</span>
+    </p>
+    <p><a href="https://github.com/Bayraminadresi">github.com/Bayraminadresi</a></p>
+  </footer>
+</div>
+<script>
+  document.querySelectorAll(".switch [data-set]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lang = b.dataset.set;
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+      try { localStorage.setItem("lang", lang); } catch (e) {}
+    });
+  });
+</script>
+</body>
+</html>
